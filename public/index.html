@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dementia Chat</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/socket.io@4.8.1/client-dist/socket.io.min.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- HOME -->
+    <div id="home-screen">
+      <h1 class="logo">🧠 Dementia Chat</h1>
+      <p class="welcome">Welcome to Dementia Chat – connect with people easily.</p>
+      <button id="btn-go-login">Continue</button>
+    </div>
+
+    <!-- AUTH -->
+    <div id="auth-screen" style="display:none">
+      <h2>Login / Sign up</h2>
+      <input id="auth-email" type="email" placeholder="Email"/>
+      <input id="auth-pass" type="password" placeholder="Password"/>
+      <div class="auth-buttons">
+        <button id="btn-login">Login</button>
+        <button id="btn-signup">Sign Up</button>
+      </div>
+      <button id="btn-back-home">← Back</button>
+    </div>
+
+    <!-- CONTACTS -->
+    <div id="contacts-screen" style="display:none">
+      <h2>Contacts</h2>
+      <div id="add-contact">
+        <input id="new-name" placeholder="Name"/>
+        <input id="new-email" placeholder="Email"/>
+        <input id="new-role" placeholder="Role (e.g. Doctor, Friend, Child)"/>
+        <button id="btn-add-contact">Add Contact</button>
+      </div>
+      <div class="contact-list" id="contact-list"></div>
+      <button id="btn-go-groups">Go to Groups</button>
+      <button id="btn-logout">Logout</button>
+    </div>
+
+    <!-- CHAT -->
+    <div id="chat-screen" style="display:none">
+      <div class="chat-header">
+        <button id="btn-back-contacts">← Back</button>
+        <span id="chat-contact-name"></span>
+      </div>
+      <div id="messages"></div>
+      <div id="composer">
+        <input id="msg-input" placeholder="Type a message..."/>
+        <button id="btn-send">Send</button>
+        <button id="btn-summary">Summarize</button>
+      </div>
+    </div>
+
+    <!-- GROUPS -->
+    <div id="groups-screen" style="display:none">
+      <h2>Groups</h2>
+      <div id="create-group">
+        <input id="group-name" placeholder="Group Name"/>
+        <input id="group-emails" placeholder="Member emails (comma separated)"/>
+        <button id="btn-create-group">Create Group</button>
+      </div>
+      <div class="contact-list" id="group-list"></div>
+      <button id="btn-back-groups">← Back to Contacts</button>
+    </div>
+
+    <!-- GROUP CHAT -->
+    <div id="group-chat-screen" style="display:none">
+      <div class="chat-header">
+        <button id="btn-back-groups">← Back</button>
+        <span id="chat-contact-name"></span>
+      </div>
+      <div id="group-messages"></div>
+      <div id="composer">
+        <input id="msg-input-group" placeholder="Type a group message..."/>
+        <button id="btn-send-group">Send</button>
+        <button id="btn-group-summary">Summarize</button>
+      </div>
+    </div>
+
+  </div>
+  <script>window.BACKEND_URL = "";</script>
+  <script src="app.js"></script>
+</body>
+</html>

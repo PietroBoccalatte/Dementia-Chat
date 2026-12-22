@@ -1,0 +1,197 @@
+/* public/styles.css */
+body { 
+  font-family: system-ui, Arial; 
+  background:#f0f2f5; 
+  margin:0; 
+  padding:0; 
+}
+#app { 
+  max-width:480px; 
+  margin:auto; 
+  background:white; 
+  min-height:100vh; 
+  display:flex; 
+  flex-direction:column; 
+}
+
+/* --- Headings --- */
+h1.logo { 
+  text-align:center; 
+  padding:40px 20px 10px; 
+  font-size:2em; 
+}
+p.welcome { 
+  text-align:center; 
+  padding:0 20px; 
+  margin-bottom:30px; 
+}
+
+/* --- Buttons --- */
+button { 
+  padding:12px 20px; 
+  margin:8px; 
+  border:none; 
+  border-radius:12px; 
+  background:#f59e0b; /* warm orange */
+  color:white; 
+  font-size:16px; 
+  cursor:pointer; 
+}
+button:hover { 
+  opacity:0.95; 
+}
+
+.auth-buttons, .nav-buttons { 
+  display:flex; 
+  justify-content:center; 
+  gap:10px; 
+}
+
+/* --- Contact & Group Lists --- */
+.contact-list { 
+  display:flex; 
+  flex-direction:column; 
+  gap:10px; 
+  padding:20px; 
+}
+
+.contact-item { 
+  display:flex; 
+  align-items:center; 
+  gap:6px; 
+}
+.contact { 
+  flex:1; 
+  background:#fcd34d; /* warm yellow */
+  font-size:16px; 
+  border-radius:15px; 
+  text-align:left; 
+  padding:12px 16px; 
+  position:relative; 
+}
+
+/* --- Edit & Delete Buttons --- */
+.edit-btn, .delete-btn {
+  background:#eee;
+  color:#333;
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:14px;
+  cursor:pointer;
+}
+.edit-btn:hover { background:#ffefc2; }
+.delete-btn:hover { background:#f8d7da; }
+
+/* --- Add Contact/Group Form --- */
+#add-contact { 
+  padding:15px; 
+  background:#f9f9f9; 
+  border-bottom:1px solid #ddd; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:stretch; 
+  gap:8px; 
+}
+#add-contact input { 
+  padding:8px; 
+  margin:0; 
+  border-radius:8px; 
+  border:1px solid #ccc; 
+}
+
+/* --- Messages --- */
+#messages, #group-messages { 
+  flex:1; 
+  overflow-y:auto; 
+  padding:15px; 
+  background:#f9f9f9; 
+  display:flex; 
+  flex-direction:column; 
+}
+.message { 
+  max-width:80%; 
+  margin:10px 0; 
+  padding:12px; 
+  border-radius:12px; 
+  font-size:15px; 
+}
+.message strong { 
+  display:block; 
+  margin-bottom:6px; 
+  font-size:13px; 
+  color:#111; 
+}
+
+/* --- Color Themes for Messages --- */
+.message.user { 
+  background:#fde047; /* yellow bubble */
+  color:black;
+  align-self:flex-end;
+}
+.message.other { 
+  background:#f87171; /* red bubble */
+  color:black;
+  align-self:flex-start;
+}
+
+/* --- Composer --- */
+#composer { 
+  display:flex; 
+  gap:8px; 
+  padding:10px; 
+  background:#fff; 
+  border-top:1px solid #ddd; 
+}
+#composer input { 
+  flex:1; 
+  padding:10px; 
+  font-size:15px; 
+  border-radius:8px; 
+  border:1px solid #ccc; 
+}
+
+/* --- Summary Box --- */
+#summary-box {
+  background: #fff3cd;
+  color: #333;
+  border: 1px solid #ffeeba;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px;
+  font-size: 14px;
+}
+
+/* --- Summary Button --- */
+#btn-summary {
+  background: #f59e0b;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-size: 15px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  color: white;
+}
+#btn-summary:hover {
+  background: #d97706;
+}
+
+/* --- Unread Badge --- */
+.unread-badge {
+  background: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 8px;
+  font-size: 12px;
+  margin-left: 8px;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* --- Responsive --- */
+@media (max-width: 520px) {
+  #app { margin: 0; min-height:100vh; border-radius:0; }
+  .contact { font-size: 15px; }
+}

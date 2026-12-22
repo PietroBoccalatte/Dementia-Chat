@@ -1,0 +1,59 @@
+1. Install Node.js
+
+Install the LTS version.
+
+Verify installation in Command Prompt or PowerShell:
+
+node -v
+npm -v
+
+2. Get the Code
+
+Navigate into the folder:
+
+cd Desktop\dementia-chat
+
+3. Install Dependencies
+
+Run:
+
+npm install
+
+If you encounter a library load error with better-sqlite3, run:
+
+xattr -cr node_modules\better-sqlite3
+npm rebuild better-sqlite3
+
+4. Configure Cloudflare AI credentials
+
+The AI summarisation feature requires a Cloudflare Workers AI account.
+
+- Get an API token: https://dash.cloudflare.com/?to=/:account/ai/workers-ai
+  (requires Workers AI - Read + Workers AI - Edit permissions)
+- Find your Account ID on the same page
+
+Open the .env file in the project root and fill in the API details:
+
+CLOUDFLARE_API_TOKEN= YOUR API TOKEN HERE
+CLOUDFLARE_ACCOUNT_ID= YOUR ACCOUNT ID HERE
+
+4. Start the backend server
+
+Run:
+
+npm start
+
+The API and sockets run on http://localhost:3000
+
+5. Open in Browser
+
+Open http://localhost:3000 in your browser.
+
+Sign up or login, add contacts, and start chatting.
+
+Feel free to contact us via for support
+
+pietro.a.f.boccalatte@gmail.com
+mamamasigmaaa@gmail.com (Sorry for being too professional)
+
+The Dementia Chat team cannot guarantee the cybersecurity of this tool especially with more sophisticated ongoing AI powered cyberattacks. Use at your own risk and avoid inputting sensitive data into the system. This software is provided as is without warranty of any kind. The Dementia Chat team declines responsibility for any harm resulting from the use of this software. Thank you!
