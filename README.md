@@ -1,15 +1,14 @@
 # Dementia Chat
 
-A chat application designed to aid conversation with dementia patients. Features one-on-one and group messaging, contact management, and AI-powered conversation summarization.
+A web app built to help patients with dementia keep track of conversations in an easy unburdening way. Originally built by a 3 person team for a hackathon.
 
 ## System Requirements
 
-- [Node.js](https://nodejs.org/) (LTS version 18 or higher recommended)
-- [npm](https://www.npmjs.com/) (comes with Node.js)
-- [SQLite](https://www.sqlite.org/) (included via `better-sqlite3` native module)
+- [Node.js](https://nodejs.org/) LTS version 18 or higher
+- [npm](https://www.npmjs.com/) (Includes Node.js)
+- [SQLite](https://www.sqlite.org/) (included in the `better-sqlite3` module)
 
-**Important:** The AI summarization feature requires a [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) account. See the "AI Configuration" section below.
-
+The AI summary needs a [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) account. Check the AI Config section for more info
 ## Installation
 
 ### 1. Install Dependencies
@@ -30,25 +29,21 @@ npm rebuild better-sqlite3
 
 Copy the example environment file and fill in your Cloudflare credentials:
 
-```bash
-# .env already exists in the project root
-# Edit it with your Cloudflare Workers AI details
-```
-
 **`.env` format:**
 
 ```
-CLOUDFLARE_API_TOKEN=your_workers_ai_token_here
-CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id_here
+CLOUDFLARE_API_TOKEN= API TOKEN HERE
+CLOUDFLARE_ACCOUNT_ID= CLOUDFLARE ACCOUNT ID HERE
 ```
 
 **How to get your Cloudflare credentials:**
 
 1. Go to the [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. Navigate to **Workers AI** → **Use REST API**
+2. Go to **Workers AI** → **Use REST API**
 3. Click **Create a Workers AI API Token** (requires `Workers AI - Read` and `Workers AI - Edit` permissions)
 4. Copy the **API Token** and your **Account ID** (shown on the same page)
 5. Paste them into `.env`
+Obtaining this is free
 
 ### 3. Start the Server
 
@@ -56,7 +51,7 @@ CLOUDFLARE_ACCOUNT_ID=your_cloudflare_account_id_here
 npm start
 ```
 
-The backend API and WebSocket sockets will run on:
+The backend API and WebSocket will run on:
 
 ```
 http://localhost:3000
@@ -70,15 +65,15 @@ Open your browser and visit:
 http://localhost:3000
 ```
 
-The app will load and connect to your local backend. All communication occurs over WebSocket; there is no external tunnel required.
+The app will load and connect to your local backend. All communication occurs over WebSocket.
 
 ## How to Use
 
-1. **Sign up or login** – Use the auth screen to create an account or log in.
+1. **Sign up or login** – Register with your email (No verification used).
 2. **Add contacts** – Add other users by name and email; the app sets up reciprocal contacts automatically.
 3. **Start a conversation** – Click a contact to open the chat window, type messages, and hit Send.
-4. **Generate a summary** – With at least one message in the thread, click the **Summarize** button. The app will call Cloudflare Workers AI to produce a brief summary highlighted for memory issues.
-5. **Create groups** – Use the Groups screen to create group chats and send group messages.
+4. **Generate a summary** – With at least one message in the thread, click the **Summarize** button. The app will call Cloudflare Workers AI to generate a summary (Intended use: Dementia Patients).
+5. **Create groups** – Use the Groups screen to create group chats.
 
 ## Project Structure
 
@@ -99,13 +94,12 @@ npm rebuild better-sqlite3
 
 ## AI Configuration
 
-The summarization feature uses [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) – a free, self-hostable AI inference endpoint.
+The AI summary uses [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) 
 
-- **Model used:** `@cf/mistralai/mistral-small-3.1-24b-instruct` (free tier, ~55 neurons per summary)
-- **Daily free allocation:** 10,000 neurons (enough for roughly 180 summaries per day)
-- **No ngrok or external tunnels needed** – the backend runs locally and the frontend connects via `http://localhost:3000`
+- **Daily free allocation:** 10,000 neurons (enough for roughly 180 summaries per day at around 55 neurons per summary)
+- **LocalHost** – the backend runs locally and the frontend connects via `http://localhost:3000`
 
-To disable summarization, or to use a different AI provider, edit the AI call in `server.js` (lines 436–452) to point at a different OpenAI-compatible endpoint.
+To disable summarisation, or to use a different AI provider, edit the AI call in `server.js` (lines 436–452) to point at a different OpenAI-compatible endpoint.
 
 ## Troubleshooting
 
